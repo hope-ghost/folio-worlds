@@ -1,5 +1,9 @@
 # Folio Worlds · 可游玩的 3D 个人作品集
 
+[在线试玩 Folio Worlds](https://hope-ghost.github.io/folio-worlds/) · [直接体验赛博城示例](https://hope-ghost.github.io/folio-worlds/#cyber)
+
+Folio Worlds is a playable Three.js portfolio template based on Bruno Simon’s interactive 3D portfolio. Drive between exhibits, add your own world themes and vehicle skins, and cross a rift to switch worlds. The template includes a Chinese localization and Folio Studio, a local visual editor for project screenshots and stone inscriptions.
+
 Bruno Simon 把自己的作品集做成了一个可以开车探索的 3D 世界。想看他做过什么，就把车开到项目展区，停在展板前翻看截图；想了解他的职业经历，就沿着石碑读下去；实验室里还陈列着可以打开体验的互动作品。作品、简历和实验各自占据地图上的一个地点，访客可以自己决定先去哪儿。[体验 Bruno Simon 的原作](https://bruno-simon.com/) · [原作源码](https://github.com/brunosimon/folio-2025)
 
 **Folio Worlds 是可扩展的中文作品集模板。你可以给同一张作品集地图添加自己的世界主题包和载具皮肤。** 玩家双击打开裂隙，驾车穿过去，就会进入下一个已注册的主题。仓库用赛博城演示这套机制：同一个入口可以连到你下一次设计的世界。作品展板、实验室截图和石碑文字则可以直接在随仓库提供的 **Folio Studio** 中编辑。

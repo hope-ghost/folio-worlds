@@ -10,6 +10,9 @@ export default {
     envDir: '../',  // Directory where the env file is located
     publicDir: '../static/', // Path from "root" to static assets (files that are served as they are)
     base: './', // Public path (what's after the domain)
+    define: {
+        'import.meta.env.VITE_SHARE_IMAGE': JSON.stringify(process.env.VITE_SHARE_IMAGE || './social/share-image.jpg')
+    },
     server:
     {
         // https: true,

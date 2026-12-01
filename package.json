@@ -19,7 +19,7 @@
   },
   "author": "",
   "license": "MIT",
-  "description": "A two-world driving playground with switchable hovercraft.",
+  "description": "A playable Three.js portfolio template with extensible world themes, vehicle skins, and a visual portfolio editor.",
   "dependencies": {
     "@dimforge/rapier3d": "^0.17.3",
     "@gltf-transform/cli": "^4.1.0",

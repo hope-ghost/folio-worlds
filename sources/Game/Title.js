@@ -5,6 +5,7 @@ export class Title
     constructor()
     {
         this.game = Game.getInstance()
+        this.baseTitle = document.title
 
         this.interval = 1/60
         this.lastTime = 0
@@ -85,7 +86,7 @@ export class Title
             }
 
             
-            document.title = 'Folio Worlds' + title.join('')
+            document.title = this.baseTitle + title.join('')
         }
     }
 }
