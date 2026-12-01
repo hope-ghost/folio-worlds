@@ -1,36 +1,58 @@
-﻿# Folio Worlds
+# Folio Worlds · 可游玩的 3D 个人作品集
 
-开一辆越野车探索原世界，双击打开裂口，再开进霓虹街区。在赛博城里，四风扇的「红隼」和三角翼的「夜鳐」共用飞行控制，可以在半空切换。这个中文 Three.js 示例保留了地图、项目展板和实验室，方便你换上自己的世界或载具。
+Bruno Simon 把自己的作品集做成了一个可以开车探索的 3D 世界。想看他做过什么，就把车开到项目展区，停在展板前翻看截图；想了解他的职业经历，就沿着石碑读下去；实验室里还陈列着可以打开体验的互动作品。作品、简历和实验各自占据地图上的一个地点，访客可以自己决定先去哪儿。[体验 Bruno Simon 的原作](https://bruno-simon.com/) · [原作源码](https://github.com/brunosimon/folio-2025)
 
-![红隼在赛博城大道悬停](static/social/share-image.jpg)
+**Folio Worlds** 延续了这个玩法，把它改造成中文作品集模板。这次二次开发做了三件事：汉化访客在世界里看到的界面和提示，为作者制作可视化内容编辑器，以及给这个世界加入可扩展的载具皮肤和地图主题。
 
-[观看实机短片，约 7 秒](docs/media/night-flight.mp4) · [查看夜鳐飞行截图](static/projects/night-flight/manta.jpg)
+| Bruno Simon 原作 · 驾车探索作品集 | Folio Worlds 新增 · 在赛博城驾驶浮空车 |
+| --- | --- |
+| ![原作中的红色越野车停在木桥旁](static/social/share-image.png) | ![红隼浮空车悬停在赛博城大道上](static/social/share-image.jpg) |
+
+## 一、汉化界面和场景交互
+
+打开地图，可以直接找到「项目」「职业」和「实验室」；开到展区，交互提示也使用相同的中文名称。汉化还覆盖了菜单、操作说明、弹窗和成就提示。想用自己的作品搭建中文展区，可以从仓库里虚构的 *Night Flight* 展板入手，替换项目标题、介绍链接和截图。[中文地图](sources/Game/Map.js) · [项目数据](sources/data/projects.js) · [示例介绍页](static/projects/night-flight/index.html)
+
+## 二、用 Folio Studio 管理项目截图和石碑刻字
+
+原作把截图贴在 3D 展板上，职业经历则刻在石碑上。这意味着，作者想换一张截图或改一行履历，最终都要更新场景使用的贴图。为此，二次开发中做了一个本地浏览器编辑器 **Folio Studio**：
+
+| 要改的内容 | 在编辑器里怎么做 |
+| --- | --- |
+| 项目展板 | 编辑标题和链接，上传截图，拖拽调整展示顺序。应用后自动生成展板贴图，并更新项目数据。 |
+| 实验室展品 | 上传一张主图，同时生成展区大图和列表缩略图。 |
+| 职业区石碑 | 在时间轴上找到对应年份，逐行修改六块石碑上的文字，预览排版后生成游戏使用的 KTX 贴图。开场操作提示也可以用同一面板编辑。 |
+
+**当前公开版的范围：** Folio Studio 随开发版使用，编辑器源码尚未随这个模板发布。当前仓库提供游戏端的展示逻辑、示例数据和贴图；使用模板时，可以直接修改对应文件。[项目截图](static/projects/images) · [实验室数据](sources/data/lab.js) · [职业区石碑贴图](static/career)
+
+## 三、让载具换皮肤，让地图换主题
+
+**载具皮肤。** 在赛博城按 `X`，就能把四风扇的「红隼」切换成后掠三角翼的「夜鳐」。即使正在爬升，换装也会保留高度、速度和朝向。两款模型共用飞行和碰撞逻辑，各自绘制机身与推进器。要添加下一款车，只需实现外观模型，再把它注册到皮肤列表。[皮肤列表](sources/Game/World/VehicleSkins.js) · [夜鳐模型](sources/Game/World/Manta.js)
+
+**世界主题包。** 在原世界双击打开裂口，驾车穿过去，就会进入有霓虹街道和往来车流的赛博城。这里启用浮空驾驶和车后镜头；再次穿门，便回到原世界。赛博城是第一个主题包：它自己管理建筑、交通、碰撞和进出时的场景状态。新增主题可以沿用同一组进入、退出接口。[主题列表](sources/Game/World/WorldThemes.js) · [赛博城实现](sources/Game/World/CyberCity.js)
+
+[观看实机短片：驾驶、换装与升空（约 7 秒）](docs/media/night-flight.mp4) · [查看夜鳐飞行截图](static/projects/night-flight/manta.jpg)
 
 ## 本地运行
 
-使用 Node.js 22.12 或更新的 LTS 版本，在仓库目录运行：
+使用 Node.js 22.12 或更新的 LTS 版本，在仓库目录执行：
 
 ```sh
 npm ci --force
 npm run dev
 ```
 
-打开终端显示的地址。页面开场后按 Enter 开始驾驶，或者在地址末尾加上 `#cyber` 直接前往赛博城。单人体验使用本地静态资源，无需 API 密钥。可将 `.env.example` 复制为 `.env`，启用压缩资源和背景音乐。运行 `npm run build` 生成 `dist/`，运行 `npm run preview` 预览生产构建。
+打开终端显示的地址，按 Enter 开始驾驶。首次体验建议从原世界出发，去项目区看展板，再双击穿门。如果想直接试飞，在地址末尾加上 `#cyber`。
 
 | 操作 | 控制 |
 | --- | --- |
-| 驾驶及加速 | WASD / 方向键，Shift 加速 |
-| 切换世界 | 鼠标左键双击，然后驾车穿过裂口 |
-| 升空及下降 | 赛博城内按住空格 / Ctrl |
-| 切换浮空车 | 驾驶时按 X，或在菜单的「浮空车外观」中选择 |
-| 平移跟车视角 | 按住鼠标拖动，再次驾驶恢复跟车 |
+| 驾驶、加速 | WASD 或方向键，Shift 加速 |
+| 往返两个世界 | 双击鼠标左键打开裂口，驾车穿过 |
+| 浮空车升降 | 按住空格升空，按住 Ctrl 下降 |
+| 切换浮空车皮肤 | 按 X，或在菜单的「浮空车外观」里选择 |
+| 移动跟车镜头 | 按住鼠标拖动，再次驾驶恢复跟车 |
 
-## 定制
+单人体验使用本地静态资源，无需 API 密钥。可将 `.env.example` 复制为 `.env` 以启用压缩资源和背景音乐。运行 `npm run build` 生成 `dist/`，运行 `npm run preview` 预览生产构建。
 
-- **载具外观**：在皮肤列表里注册稳定的 ID、名称和模型类。模型在第一次使用时创建，飞行参数与碰撞体由载具管理。参考 [VehicleSkins.js](sources/Game/World/VehicleSkins.js) 和 [Manta.js](sources/Game/World/Manta.js)。
-- **地图主题**：在主题列表注册主题类。`enter(directEntry)` 启用场景、设置落点，`leave()` 停用主题碰撞并恢复原世界状态。参考 [WorldThemes.js](sources/Game/World/WorldThemes.js) 和 [CyberCity.js](sources/Game/World/CyberCity.js)。
-- **作品展板**：用自己的标题、链接和 KTX2 图片替换虚构的 Night Flight 示例。实验室展示上游公开实验，可单独替换。[项目数据](sources/data/projects.js) · [示例介绍页](static/projects/night-flight/index.html) · [实验室数据](sources/data/lab.js)
+## 来源与许可
 
-## 来源和许可
-
-基础世界、原有玩法与美术源自 Bruno Simon 的 [folio-2025](https://github.com/brunosimon/folio-2025/tree/41046b57eeed8d156d9c3fd7fa259900baef7816)。软件沿用 MIT 许可。保留原作者署名，音乐及第三方素材按各自条款使用。[软件许可](license.md) · [原作音乐许可](static/sounds/musics/license.md) · [赛博城素材来源与许可](static/cyber/credits.txt)
+基础世界、原有玩法与美术源自 Bruno Simon 的 *folio-2025*。软件沿用 MIT 许可，音乐及第三方素材按各自条款使用。[上游基线版本](https://github.com/brunosimon/folio-2025/tree/41046b57eeed8d156d9c3fd7fa259900baef7816) · [软件许可](license.md) · [原作音乐许可](static/sounds/musics/license.md) · [赛博城素材来源与许可](static/cyber/credits.txt)
