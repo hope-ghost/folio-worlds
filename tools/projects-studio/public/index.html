@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folio Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Folio Studio</h1>
+            <p id="subtitle" class="subtitle">上传截图、填写信息，自动缩放 → KTX → 更新 projects.js</p>
+            <nav class="tabs" role="tablist">
+                <button type="button" class="tab tab--active" data-tab="projects" role="tab" aria-selected="true">Projects</button>
+                <button type="button" class="tab" data-tab="lab" role="tab" aria-selected="false">Lab</button>
+                <button type="button" class="tab" data-tab="ktx" role="tab" aria-selected="false">KTX 文字</button>
+            </nav>
+        </div>
+        <div class="header-actions">
+            <span id="statusBadge" class="badge badge--pending">检测中…</span>
+            <button type="button" id="addProjectBtn" class="btn btn--ghost">+ 添加项目</button>
+            <button type="button" id="addLabBtn" class="btn btn--ghost" hidden>+ 添加实验项</button>
+            <button type="button" id="applyBtn" class="btn btn--primary">应用更改</button>
+        </div>
+    </header>
+
+    <aside class="workflow-banner" role="note">
+        <strong>应用更改后</strong>
+        刷新游戏页面，到对应展区查看新的截图或文字贴图。
+    </aside>
+
+    <main id="projectsPanel" class="studio-panel panel--active projects">
+        <div id="projectsRoot" class="panel-content"></div>
+    </main>
+
+    <main id="labPanel" class="studio-panel lab">
+        <div id="labRoot" class="panel-content"></div>
+    </main>
+
+    <main id="ktxPanel" class="studio-panel ktx">
+        <div id="ktxAiBanner" class="ktx-ai-banner" hidden></div>
+        <div class="ktx-subtabs">
+            <button type="button" class="subtab subtab--active" data-ktx-section="career">职业区石碑</button>
+            <button type="button" class="subtab" data-ktx-section="intro">开场提示</button>
+        </div>
+
+        <section id="ktxCareerSection">
+            <div id="ktxTimelineRoot" class="ktx-timeline"></div>
+            <div id="ktxCareerRoot" class="panel-content"></div>
+        </section>
+
+        <section id="ktxIntroSection" hidden>
+            <p class="ktx-section-intro">开场 4 张操作提示 label。精修请选 <strong>AI 图像编辑</strong>；已满意的图选 <strong>保留现有贴图</strong>。</p>
+            <div id="ktxIntroRoot" class="panel-content"></div>
+        </section>
+    </main>
+
+    <template id="projectTemplate">
+        <article class="project-card">
+            <div class="project-card__header">
+                <div class="project-card__title-row">
+                    <span class="project-index"></span>
+                    <input type="text" class="field field--title" data-field="title" placeholder="项目标题，如：Night Flight">
+                </div>
+                <button type="button" class="btn btn--danger btn--small remove-project">删除</button>
+            </div>
+
+            <div class="grid grid--2">
+                <label class="field-group">
+                    <span>标识 slug <small>（文件名前缀，如 scout）</small></span>
+                    <input type="text" class="field" data-field="slug" placeholder="night-flight" pattern="[a-z][a-z0-9-]*">
+                </label>
+                <label class="field-group">
+                    <span>链接 URL</span>
+                    <input type="text" class="field" data-field="url" placeholder="# 或 https://...">
+                </label>
+            </div>
+
+            <div class="grid grid--2">
+                <label class="field-group">
+                    <span>短标题 · 行 1</span>
+                    <input type="text" class="field" data-field="titleSmall0" placeholder="Night">
+                </label>
+                <label class="field-group">
+                    <span>短标题 · 行 2</span>
+                    <input type="text" class="field" data-field="titleSmall1" placeholder="Flight">
+                </label>
+            </div>
+
+            <div class="grid grid--2">
+                <label class="field-group">
+                    <span>Role <small>（逗号分隔）</small></span>
+                    <input type="text" class="field" data-field="role" placeholder="飞行设计, 交互开发">
+                </label>
+                <label class="field-group">
+                    <span>With <small>（逗号分隔）</small></span>
+                    <input type="text" class="field" data-field="with" placeholder="Three.js, Rapier">
+                </label>
+            </div>
+
+            <section class="images-section">
+                <div class="images-section__header">
+                    <h3>截图 <small>960×540 · 可拖拽排序</small></h3>
+                    <label class="btn btn--ghost btn--small upload-label">
+                        + 上传图片
+                        <input type="file" class="image-input" accept="image/png,image/jpeg,image/webp" multiple hidden>
+                    </label>
+                </div>
+                <div class="images-list"></div>
+            </section>
+        </article>
+    </template>
+
+    <template id="labTemplate">
+        <article class="project-card lab-card">
+            <div class="project-card__header">
+                <div class="project-card__title-row">
+                    <span class="project-index"></span>
+                    <input type="text" class="field field--title" data-field="title" placeholder="实验项标题">
+                </div>
+                <button type="button" class="btn btn--danger btn--small remove-project">删除</button>
+            </div>
+
+            <div class="grid grid--2">
+                <label class="field-group">
+                    <span>标识 slug <small>（如 holographic-terrain）</small></span>
+                    <input type="text" class="field" data-field="slug" placeholder="holographic-terrain" pattern="[a-z][a-z0-9-]*">
+                </label>
+                <label class="field-group">
+                    <span>链接 URL</span>
+                    <input type="text" class="field" data-field="url" placeholder="# 或 https://...">
+                </label>
+            </div>
+
+            <section class="images-section">
+                <div class="images-section__header">
+                    <h3>主图 <small>960×540</small></h3>
+                    <label class="btn btn--ghost btn--small upload-label">
+                        + 上传主图
+                        <input type="file" class="image-input" accept="image/png,image/jpeg,image/webp" hidden>
+                    </label>
+                </div>
+                <div class="lab-images">
+                    <div class="lab-image-block">
+                        <img class="lab-main-preview" alt="主图" loading="lazy">
+                    </div>
+                    <div class="lab-image-block lab-image-block--mini">
+                        <img class="lab-mini-preview" alt="缩略图" loading="lazy">
+                        <p class="lab-mini-hint">由主图自动缩放 · 240×136</p>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </template>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <dialog id="logDialog" class="dialog">
+        <div class="dialog__header">
+            <h2>处理完成</h2>
+            <button type="button" id="closeLogDialog" class="btn btn--ghost btn--small">关闭</button>
+        </div>
+        <pre id="logContent" class="log"></pre>
+        <ol id="logWorkflow" class="dialog__workflow">
+            <li>回到游戏页，按 <kbd>Ctrl+Shift+R</kbd> 硬刷新（或重启 <code>npm run dev</code>）</li>
+            <li id="logWorkflowStep3">再进入游戏对应区域验证</li>
+        </ol>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

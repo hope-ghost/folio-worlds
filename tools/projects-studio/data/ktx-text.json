@@ -1,0 +1,74 @@
+{
+  "assets": {
+    "intro.mouseKeyboardLabel": {
+      "lines": [
+        "点击",
+        "开始"
+      ],
+      "source": "text"
+    },
+    "intro.gamepadXboxLabel": {
+      "lines": [
+        "按 A",
+        "开始"
+      ],
+      "source": "text"
+    },
+    "intro.gamepadPlaystationLabel": {
+      "lines": [
+        "按 X",
+        "开始"
+      ],
+      "source": "text"
+    },
+    "intro.touchLabel": {
+      "lines": [
+        "点击",
+        "开始"
+      ],
+      "source": "text"
+    },
+    "career.careerHetic": {
+      "lines": [
+        "地图草图",
+        "确定展区"
+      ],
+      "source": "text"
+    },
+    "career.careerUzik": {
+      "lines": [
+        "交互原型",
+        "试驾路线"
+      ],
+      "source": "text"
+    },
+    "career.careerIRLTeacher": {
+      "lines": [
+        "作品展板",
+        "上传截图"
+      ],
+      "source": "text"
+    },
+    "career.careerOnlineTeacher": {
+      "lines": [
+        "飞行测试",
+        "设计浮空车"
+      ],
+      "source": "text"
+    },
+    "career.careerImmersiveGarden": {
+      "lines": [
+        "主题试制",
+        "布置街区"
+      ],
+      "source": "text"
+    },
+    "career.careerFreelancer": {
+      "lines": [
+        "开放模板",
+        "分享世界"
+      ],
+      "source": "text"
+    }
+  }
+}

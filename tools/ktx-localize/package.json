@@ -1,0 +1,14 @@
+{
+  "name": "ktx-localize",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automate AI image translation + resize + KTX for folio-2025",
+  "scripts": {
+    "list": "node cli.js list",
+    "export": "node cli.js export",
+    "translate": "node cli.js translate",
+    "build": "node cli.js build",
+    "run": "node cli.js run"
+  }
+}

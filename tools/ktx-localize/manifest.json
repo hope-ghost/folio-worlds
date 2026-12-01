@@ -1,0 +1,181 @@
+{
+  "defaultPrompt": "将该图片中的英文文字翻译成简体中文，保持字体、排版、颜色与背景完全一致，不要添加或删除任何元素。",
+  "timeline": {
+    "startYear": 2008,
+    "endYear": 2025
+  },
+  "groups": {
+    "intro": "开场提示 Label（4 张，白字黑底遮罩）",
+    "career": "职业区石碑（6 张）"
+  },
+  "assets": [
+    {
+      "id": "intro.mouseKeyboardLabel",
+      "group": "intro",
+      "source": "static/intro/mouseKeyboardLabel.png",
+      "width": 256,
+      "height": 128,
+      "preset": "introLabel",
+      "defaultLines": [
+        "点击",
+        "开始"
+      ]
+    },
+    {
+      "id": "intro.gamepadXboxLabel",
+      "group": "intro",
+      "source": "static/intro/gamepadXboxLabel.png",
+      "width": 256,
+      "height": 128,
+      "preset": "introLabel",
+      "defaultLines": [
+        "按 A",
+        "开始"
+      ]
+    },
+    {
+      "id": "intro.gamepadPlaystationLabel",
+      "group": "intro",
+      "source": "static/intro/gamepadPlaystationLabel.png",
+      "width": 256,
+      "height": 128,
+      "preset": "introLabel",
+      "defaultLines": [
+        "按 X",
+        "开始"
+      ]
+    },
+    {
+      "id": "intro.touchLabel",
+      "group": "intro",
+      "source": "static/intro/touchLabel.png",
+      "width": 256,
+      "height": 128,
+      "preset": "introLabel",
+      "defaultLines": [
+        "点击",
+        "开始"
+      ]
+    },
+    {
+      "id": "career.careerHetic",
+      "group": "career",
+      "source": "static/career/careerHetic.png",
+      "width": 316,
+      "height": 60,
+      "preset": "career",
+      "maxLines": 2,
+      "timeline": {
+        "order": 1,
+        "yearFrom": 2008,
+        "yearTo": 2013,
+        "color": "purple",
+        "label": "地图草图"
+      },
+      "defaultLines": [
+        "地图草图",
+        "确定展区"
+      ]
+    },
+    {
+      "id": "career.careerUzik",
+      "group": "career",
+      "source": "static/career/careerUzik.png",
+      "width": 168,
+      "height": 60,
+      "preset": "career",
+      "maxLines": 2,
+      "timeline": {
+        "order": 2,
+        "yearFrom": 2013,
+        "yearTo": 2015,
+        "color": "blue",
+        "label": "交互原型"
+      },
+      "defaultLines": [
+        "交互原型",
+        "试驾路线"
+      ]
+    },
+    {
+      "id": "career.careerIRLTeacher",
+      "group": "career",
+      "source": "static/career/careerIRLTeacher.png",
+      "width": 268,
+      "height": 92,
+      "preset": "career",
+      "maxLines": 3,
+      "timeline": {
+        "order": 3,
+        "yearFrom": 2015,
+        "yearTo": 2017,
+        "color": "orange",
+        "label": "作品展板"
+      },
+      "defaultLines": [
+        "作品展板",
+        "上传截图"
+      ]
+    },
+    {
+      "id": "career.careerOnlineTeacher",
+      "group": "career",
+      "source": "static/career/careerOnlineTeacher.png",
+      "width": 332,
+      "height": 92,
+      "preset": "career",
+      "maxLines": 3,
+      "timeline": {
+        "order": 4,
+        "yearFrom": 2017,
+        "yearTo": 2020,
+        "color": "green",
+        "label": "飞行测试"
+      },
+      "defaultLines": [
+        "飞行测试",
+        "设计浮空车"
+      ]
+    },
+    {
+      "id": "career.careerImmersiveGarden",
+      "group": "career",
+      "source": "static/career/careerImmersiveGarden.png",
+      "width": 340,
+      "height": 60,
+      "preset": "career",
+      "maxLines": 2,
+      "timeline": {
+        "order": 5,
+        "yearFrom": 2020,
+        "yearTo": 2023,
+        "color": "blue",
+        "label": "主题试制"
+      },
+      "defaultLines": [
+        "主题试制",
+        "布置街区"
+      ]
+    },
+    {
+      "id": "career.careerFreelancer",
+      "group": "career",
+      "source": "static/career/careerFreelancer.png",
+      "width": 240,
+      "height": 60,
+      "preset": "career",
+      "maxLines": 2,
+      "timeline": {
+        "order": 6,
+        "yearFrom": 2023,
+        "yearTo": 2025,
+        "color": "orange",
+        "label": "开放模板"
+      },
+      "defaultLines": [
+        "开放模板",
+        "分享世界"
+      ]
+    }
+  ]
+}

@@ -4,3 +4,8 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+tools/ktx-localize/.cache/
+tools/ktx-localize/outbox/
+tools/ktx-localize/inbox/*.png
+tools/ktx-localize/export/*.png
