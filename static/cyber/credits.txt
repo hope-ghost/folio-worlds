@@ -1,0 +1,45 @@
+City vehicle geometry
+
+Car Concept by Eric Chadwick and Darmstadt Graphics Group GmbH (2024),
+based on Unity Fan's public-domain Concept Car 004. Used under CC BY 4.0.
+Exterior geometry was simplified and regrouped. Paint, glass, lights and
+reflections were replaced for the night scene.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+https://creativecommons.org/licenses/by/4.0/
+
+Road surface and vehicle reflections
+
+Poly Haven, Asphalt 04 and Shanghai Bund. CC0. The road maps were packed
+into a single texture. The environment panorama was resized and compressed.
+https://polyhaven.com/a/asphalt_04
+https://polyhaven.com/a/shanghai_bund
+https://polyhaven.com/license
+
+Advertising and shopfront photography
+
+Portrait Head of a Woman, Probably the Empress Faustina Minor, 1925.161.
+The Cleveland Museum of Art, Open Access (CC0). Cropped and colour graded.
+https://www.clevelandart.org/art/1925.161
+
+NASA/JSC photograph S84-27017, Bruce McCandless II during STS-41-B.
+Cropped and colour graded for the orbital exhibition poster.
+https://images.nasa.gov/details/s84-27017
+
+Office, retail interiors, camera, headphones and watch photographs from
+Unsplash. Cropped, graded and composited into the facade and poster texture.
+https://unsplash.com/license
+https://images.unsplash.com/photo-1497366754035-f200968a6e72
+https://images.unsplash.com/photo-1516035069371-29a1b244cc32
+https://images.unsplash.com/photo-1546435770-a3e426bf472b
+https://images.unsplash.com/photo-1524805444758-089113d48a6d
+https://images.unsplash.com/photo-1517248135467-4c7edcad34c4
+https://images.unsplash.com/photo-1507842217343-583bb7270b66
+https://images.unsplash.com/photo-1441986300917-64674bd600d8
+
+Produce market, server room, cinema, industrial plant and service garage
+photographs from Unsplash. Cropped and graded for the district frontage atlas.
+https://images.unsplash.com/photo-1518843875459-f738682238a6
+https://images.unsplash.com/photo-1558494949-ef010cbdcc31
+https://images.unsplash.com/photo-1489599849927-2ee91cede3ba
+https://images.unsplash.com/photo-1516937941344-00b4e0337589
+https://images.unsplash.com/photo-1486006920555-c77dcf18193c

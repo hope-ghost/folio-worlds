@@ -1,0 +1,238 @@
+import labData from './lab.js'
+import projectsData from './projects.js'
+
+export default
+[
+    [
+        'landingLeave',
+        '我要去冒险！',
+        '离开降落区。',
+        1
+    ],
+    [
+        'areas',
+        '旅人',
+        '造访每一个区域。',
+        13,
+        true // Unique
+    ],
+    [
+        'projects',
+        '能修 WiFi 吗？',
+        '查看<strong>项目</strong>区的每个项目。',
+        projectsData.length,
+        true // Unique
+    ],
+    [
+        'lab',
+        '我也略懂科学',
+        '查看<strong>实验室</strong>区的每个项目。',
+        labData.length,
+        true // Unique
+    ],
+    [
+        'cookie',
+        '起床开吃',
+        '接受 <strong>1</strong> 个 Cookie。',
+        1
+    ],
+    [
+        'cookie',
+        '小有收获',
+        '接受 <strong>10</strong> 个 Cookie。',
+        10
+    ],
+    [
+        'cookie',
+        '烤熟了',
+        '接受 <strong>100</strong> 个 Cookie。',
+        100
+    ],
+    [
+        'cookie',
+        'Cookie 点击器',
+        '接受 <strong>1000</strong> 个 Cookie。',
+        1000
+    ],
+    [
+        'whisper',
+        '传达讯息',
+        '发布一条留言。',
+        1
+    ],
+    [
+        'sea',
+        '海底世界',
+        '去和鱼儿交朋友。',
+        1
+    ],
+    [
+        'upsideDown',
+        '乌龟翻身',
+        '车辆四脚朝天。',
+        1
+    ],
+    [
+        'frontFlip',
+        '鼻尖着地',
+        '前空翻并用四轮落地。',
+        1
+    ],
+    [
+        'backFlip',
+        '信仰之跃',
+        '后空翻并用四轮落地。',
+        1
+    ],
+    [
+        'suspensions',
+        '低底盘',
+        '使用车辆液压悬挂。',
+        4
+    ],
+    [
+        'honk',
+        '鸣笛',
+        '鸣笛 10 次。',
+        10
+    ],
+    [
+        'explosiveCrates',
+        '爆破专家',
+        '炸毁每一个爆炸箱。',
+        20,
+        true // Unique
+    ],
+    [
+        'goHigh',
+        '触碰天空',
+        '达到 <strong>15 米</strong> 高度。',
+        15
+    ],
+    [
+        'strike',
+        '保龄球走起',
+        '打出一个全中。',
+        1
+    ],
+    [
+        'toiletDown',
+        '请勿打扰',
+        '推倒厕所。',
+        1
+    ],
+    [
+        'circuitFinish',
+        '参与奖',
+        '完成一场比赛。',
+        1
+    ],
+    [
+        'circuitFinishFast',
+        'KA-CHOW！',
+        '在 <strong>30 秒</strong> 内完成比赛。',
+        1
+    ],
+    [
+        'circuitLeaderboard',
+        '早起的鸟儿',
+        '登上排行榜。',
+        1
+    ],
+    [
+        'fullDay',
+        '不用上班吗？',
+        '在此度过完整的一个昼夜循环。',
+        1
+    ],
+    [
+        'distanceDriven',
+        '婴儿步',
+        '行驶 1 公里。',
+        1
+    ],
+    [
+        'distanceDriven',
+        '到了吗？',
+        '行驶 10 公里。',
+        10
+    ],
+    [
+        'distanceDriven',
+        '亲爱的，我回来了！',
+        '行驶 100 公里。',
+        100
+    ],
+    [
+        'sacrifice',
+        '献给混沌之神',
+        '在祭坛献祭自己。',
+        1
+    ],
+    [
+        'cataclysm',
+        '见证我！',
+        '见证一场大灾变。',
+        1
+    ],
+    [
+        'weatherSnow',
+        '堆雪人吗？',
+        '见证下雪天气。',
+        1
+    ],
+    [
+        'weatherRain',
+        '雨中曲',
+        '见证下雨天气。',
+        1
+    ],
+    [
+        'lightning',
+        '1.21 千兆瓦！',
+        '被闪电击中。',
+        1
+    ],
+    [
+        'waterfall',
+        '玩家直觉',
+        '你指望什么？宝藏吗？',
+        1
+    ],
+    [
+        'fan',
+        '你是唯一粉丝',
+        '生成一个风扇。',
+        1
+    ],
+    [
+        'reset',
+        '收拾房间',
+        '把一切恢复原状。',
+        1
+    ],
+    [
+        'statueDown',
+        '革命！',
+        '推倒那尊雕像。',
+        1
+    ],
+    [
+        'konami',
+        '上上下下…',
+        '你知道后面是什么。',
+        1
+    ],
+    [
+        'debug',
+        '不是 Bug，是特性',
+        '打开调试界面。',
+        1
+    ],
+    [
+        'hacker',
+        '黑客',
+        '这个成就无法解锁。',
+        1
+    ],
+]
